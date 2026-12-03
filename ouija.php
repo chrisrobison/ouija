@@ -34,16 +34,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 // Get .env data 
 $ENV = [];
-$lines = preg_split("/\n/", file_get_contents(".env"));
-foreach ($lines as $line) {
-    list($key, $val) = preg_split("/=/", $line, 2);
-    $ENV[$key] = $val;
+if (is_file(".env")) {
+    $lines = preg_split("/\n/", file_get_contents(".env"));
+    foreach ($lines as $line) {
+        if (strpos($line, '=') === false) { continue; }
+        list($key, $val) = preg_split("/=/", $line, 2);
+        $ENV[trim($key)] = trim($val);
+    }
 }
 
 // ---------------------------
 // CONFIG
 // ---------------------------
-$API_KEY      = getenv('DEEPSEEK_API_KEY') ?: $ENV['DEEPSEEK_API_KEY'];
+$API_KEY      = getenv('DEEPSEEK_API_KEY') ?: ($ENV['DEEPSEEK_API_KEY'] ?? '');
 $MODEL        = 'deepseek-chat';           // or deepseek-reasoner
 $TEMPERATURE  = 0.2;
 $MAX_TOKENS   = 512;
