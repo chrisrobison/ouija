@@ -1,7 +1,7 @@
 #!/bin/bash
 curl https://api.deepseek.com/chat/completions \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer sk-7630ee9950b940aa87c012c5352ef4c5" \
+  -H "Authorization: Bearer ${DEEPSEEK_API_KEY:?Set DEEPSEEK_API_KEY in your environment}" \
   -d '{
         "model": "deepseek-chat",
         "messages": [

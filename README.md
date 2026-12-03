@@ -13,7 +13,8 @@ A virtual Ouija board built with PHP and JavaScript. It communicates with an LLM
    ```bash
    npm install
    ```
-2. Provide a `DEEPSEEK_API_KEY` environment variable when running `ouija.php`.
+2. Provide a `DEEPSEEK_API_KEY` environment variable when running `ouija.php` (a local, untracked `.env` file with `DEEPSEEK_API_KEY=...` is accepted as a fallback). `test.sh` also reads `DEEPSEEK_API_KEY` from the environment.
+   Never commit API keys. `.env` and `*.key` files are gitignored. If you use another provider such as Together AI, supply its key the same way (for example a `TOGETHER_API_KEY` environment variable, or an untracked `together-ai.key` file read by your own code); no code in this repository currently reads it.
 3. Serve the PHP file locally, for example:
    ```bash
    php -S localhost:8000
